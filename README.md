@@ -1,4 +1,4 @@
-C Compiler Studio
+# C Compiler Studio
 
 Free Online C Compiler for Students
 
@@ -6,7 +6,7 @@ C Compiler Studio is a free online C programming compiler that allows students a
 
 🌐 Live Website: https://c-compiler-studio.pages.dev/
 
-Features
+## Features
 
 - Write and run C programs online.
 - Interactive terminal with input support.
@@ -15,6 +15,6 @@ Features
 - No signup required to run programs.
 - Save programs with an account.
 
-Start Coding
+## Start Coding
 
-Visit "C Compiler Studio" (https://c-compiler-studio.pages.dev/) and start writing C programs for free!
+Visit [C Compiler Studio](https://c-compiler-studio.pages.dev/) and start writing C programs for free!
