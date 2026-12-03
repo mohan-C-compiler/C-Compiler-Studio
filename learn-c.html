@@ -838,7 +838,33 @@ async function copyProgram() {
 }
 
 showProgram();
+// Learning Progress Tracker
+const lessonSections = document.querySelectorAll("#lessons section");
 
+lessonSections.forEach((lesson, index) => {
+    const button = document.createElement("button");
+    button.textContent = "Mark as Completed";
+
+    button.onclick = function() {
+        let completed = JSON.parse(
+            localStorage.getItem("completedLessons") || "[]"
+        );
+
+        if (!completed.includes(index)) {
+            completed.push(index);
+            localStorage.setItem(
+                "completedLessons",
+                JSON.stringify(completed)
+            );
+        }
+
+        button.textContent = "Completed ✓";
+        button.classList.add("completed-button");
+        updateProgress();
+    };
+
+    lesson.appendChild(button);
+});
 const questions = [
  {
   q:"Question 1: Which function prints output in C?",
