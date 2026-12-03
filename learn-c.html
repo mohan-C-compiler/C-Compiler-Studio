@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Learn C Programming for Beginners | C Compiler Studio</title>
-<meta name="description" content="Learn C programming step by step with simple lessons, examples, outputs, practice questions and a quiz.">
+<meta name="description" content="Learn C programming with 9 lessons, 25 example programs, expected outputs, practice questions and an interactive quiz.">
 
 <style>
 *{box-sizing:border-box}
@@ -54,6 +54,7 @@ pre{
  color:#86efac;
  padding:12px;
  border-radius:8px;
+ white-space:pre-wrap;
 }
 button{
  background:#0284c7;
@@ -65,6 +66,15 @@ button{
  margin:5px 0;
 }
 button:hover{background:#0369a1}
+select{
+ width:100%;
+ padding:12px;
+ margin:12px 0;
+ border-radius:8px;
+ background:#fff;
+ color:#111;
+ font-size:15px;
+}
 .quiz-option{
  display:block;
  width:100%;
@@ -91,6 +101,7 @@ footer{
 <nav>
 <a href="index.html">Online Compiler</a>
 <a href="#lessons">Lessons</a>
+<a href="#program-library">Programs</a>
 <a href="#practice">Practice</a>
 <a href="#quiz">Quiz</a>
 </nav>
@@ -142,7 +153,9 @@ int main() {
     return 0;
 }</pre>
 <h3>Expected Output</h3>
-<div class="output">18<br>85.5<br>A</div>
+<div class="output">18
+85.5
+A</div>
 </section>
 
 <section>
@@ -181,7 +194,8 @@ int main() {
     return 0;
 }</pre>
 <h3>Example Output</h3>
-<div class="output">Enter a number: 25<br>You entered: 25</div>
+<div class="output">Enter a number: 25
+You entered: 25</div>
 </section>
 
 <section>
@@ -216,7 +230,11 @@ int main() {
     return 0;
 }</pre>
 <h3>Expected Output</h3>
-<div class="output">1<br>2<br>3<br>4<br>5</div>
+<div class="output">1
+2
+3
+4
+5</div>
 </section>
 
 <section>
@@ -269,6 +287,27 @@ int main() {
 
 </div>
 
+<section id="program-library">
+<h2>📚 C Programs Library</h2>
+<p>Explore 25 C programs. Select any program to view its code and expected output.</p>
+
+<label for="programSelect">Choose a C program:</label>
+<select id="programSelect"></select>
+
+<h3 id="programTitle">Hello World</h3>
+<pre id="programCode"></pre>
+
+<button onclick="copyProgram()">📋 Copy Code</button>
+<p id="copyMessage"></p>
+
+<h3>Expected Output</h3>
+<div class="output" id="programOutput"></div>
+
+<a href="index.html">
+<button>Open C Compiler</button>
+</a>
+</section>
+
 <section id="practice">
 <h2>Practice Questions</h2>
 <p>Try these programs using the online compiler.</p>
@@ -293,7 +332,7 @@ int main() {
 <button class="quiz-option" onclick="answer(2)">C. main()</button>
 
 <p id="quizResult"></p>
-<button onclick="nextQuestion()">Next Question</button>
+<button id="nextButton" onclick="nextQuestion()">Next Question</button>
 <p id="quizScore"></p>
 </section>
 
@@ -306,6 +345,450 @@ int main() {
 </footer>
 
 <script>
+const programs = [
+
+{
+title:"1. Hello World",
+code:`#include <stdio.h>
+int main() {
+    printf("Hello World");
+    return 0;
+}`,
+output:"Hello World"
+},
+
+{
+title:"2. Add Two Numbers",
+code:`#include <stdio.h>
+int main() {
+    int a = 10, b = 20;
+    printf("Sum = %d", a + b);
+    return 0;
+}`,
+output:"Sum = 30"
+},
+
+{
+title:"3. Even or Odd",
+code:`#include <stdio.h>
+int main() {
+    int n = 8;
+    if (n % 2 == 0)
+        printf("Even");
+    else
+        printf("Odd");
+    return 0;
+}`,
+output:"Even"
+},
+
+{
+title:"4. Positive or Negative",
+code:`#include <stdio.h>
+int main() {
+    int n = -5;
+    if (n > 0)
+        printf("Positive");
+    else if (n < 0)
+        printf("Negative");
+    else
+        printf("Zero");
+    return 0;
+}`,
+output:"Negative"
+},
+
+{
+title:"5. Largest of Two Numbers",
+code:`#include <stdio.h>
+int main() {
+    int a = 15, b = 25;
+    if (a > b)
+        printf("%d is largest", a);
+    else
+        printf("%d is largest", b);
+    return 0;
+}`,
+output:"25 is largest"
+},
+
+{
+title:"6. Largest of Three Numbers",
+code:`#include <stdio.h>
+int main() {
+    int a = 10, b = 30, c = 20;
+    if (a >= b && a >= c)
+        printf("%d", a);
+    else if (b >= c)
+        printf("%d", b);
+    else
+        printf("%d", c);
+    return 0;
+}`,
+output:"30"
+},
+
+{
+title:"7. Multiplication Table",
+code:`#include <stdio.h>
+int main() {
+    int n = 5;
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\\n", n, i, n * i);
+    }
+    return 0;
+}`,
+output:"5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50"
+},
+
+{
+title:"8. Factorial",
+code:`#include <stdio.h>
+int main() {
+    int n = 5;
+    int fact = 1;
+    for (int i = 1; i <= n; i++) {
+        fact = fact * i;
+    }
+    printf("Factorial = %d", fact);
+    return 0;
+}`,
+output:"Factorial = 120"
+},
+
+{
+title:"9. Fibonacci Series",
+code:`#include <stdio.h>
+int main() {
+    int a = 0, b = 1, c;
+    for (int i = 1; i <= 7; i++) {
+        printf("%d ", a);
+        c = a + b;
+        a = b;
+        b = c;
+    }
+    return 0;
+}`,
+output:"0 1 1 2 3 5 8"
+},
+
+{
+title:"10. Prime Number",
+code:`#include <stdio.h>
+int main() {
+    int n = 7, prime = 1;
+    for (int i = 2; i < n; i++) {
+        if (n % i == 0) {
+            prime = 0;
+            break;
+        }
+    }
+    if (prime)
+        printf("Prime");
+    else
+        printf("Not Prime");
+    return 0;
+}`,
+output:"Prime"
+},
+
+{
+title:"11. Reverse a Number",
+code:`#include <stdio.h>
+int main() {
+    int n = 1234, rev = 0;
+    while (n > 0) {
+        rev = rev * 10 + n % 10;
+        n = n / 10;
+    }
+    printf("Reverse = %d", rev);
+    return 0;
+}`,
+output:"Reverse = 4321"
+},
+
+{
+title:"12. Palindrome Number",
+code:`#include <stdio.h>
+int main() {
+    int n = 121, temp = n, rev = 0;
+    while (n > 0) {
+        rev = rev * 10 + n % 10;
+        n = n / 10;
+    }
+    if (temp == rev)
+        printf("Palindrome");
+    else
+        printf("Not Palindrome");
+    return 0;
+}`,
+output:"Palindrome"
+},
+
+{
+title:"13. Sum of Digits",
+code:`#include <stdio.h>
+int main() {
+    int n = 1234, sum = 0;
+    while (n > 0) {
+        sum += n % 10;
+        n = n / 10;
+    }
+    printf("Sum = %d", sum);
+    return 0;
+}`,
+output:"Sum = 10"
+},
+
+{
+title:"14. Armstrong Number",
+code:`#include <stdio.h>
+int main() {
+    int n = 153, temp = n, sum = 0;
+    while (n > 0) {
+        int digit = n % 10;
+        sum += digit * digit * digit;
+        n = n / 10;
+    }
+    if (sum == temp)
+        printf("Armstrong Number");
+    else
+        printf("Not Armstrong");
+    return 0;
+}`,
+output:"Armstrong Number"
+},
+
+{
+title:"15. Simple Calculator",
+code:`#include <stdio.h>
+int main() {
+    int a = 20, b = 5;
+    char op = '+';
+    switch (op) {
+        case '+': printf("%d", a + b); break;
+        case '-': printf("%d", a - b); break;
+        case '*': printf("%d", a * b); break;
+        case '/':
+            if (b != 0) printf("%d", a / b);
+            else printf("Cannot divide by zero");
+            break;
+        default: printf("Invalid operator");
+    }
+    return 0;
+}`,
+output:"25"
+},
+
+{
+title:"16. Swap Two Numbers",
+code:`#include <stdio.h>
+int main() {
+    int a = 10, b = 20, temp;
+    temp = a;
+    a = b;
+    b = temp;
+    printf("a = %d\\nb = %d", a, b);
+    return 0;
+}`,
+output:"a = 20\nb = 10"
+},
+
+{
+title:"17. Sum of Array Elements",
+code:`#include <stdio.h>
+int main() {
+    int a[5] = {1, 2, 3, 4, 5};
+    int sum = 0;
+    for (int i = 0; i < 5; i++) {
+        sum += a[i];
+    }
+    printf("Sum = %d", sum);
+    return 0;
+}`,
+output:"Sum = 15"
+},
+
+{
+title:"18. Largest Element in Array",
+code:`#include <stdio.h>
+int main() {
+    int a[5] = {12, 45, 23, 67, 10};
+    int max = a[0];
+    for (int i = 1; i < 5; i++) {
+        if (a[i] > max)
+            max = a[i];
+    }
+    printf("Largest = %d", max);
+    return 0;
+}`,
+output:"Largest = 67"
+},
+
+{
+title:"19. Linear Search",
+code:`#include <stdio.h>
+int main() {
+    int a[5] = {10, 20, 30, 40, 50};
+    int key = 30, found = 0;
+    for (int i = 0; i < 5; i++) {
+        if (a[i] == key) {
+            printf("Found at position %d", i + 1);
+            found = 1;
+            break;
+        }
+    }
+    if (!found)
+        printf("Not Found");
+    return 0;
+}`,
+output:"Found at position 3"
+},
+
+{
+title:"20. Sort an Array",
+code:`#include <stdio.h>
+int main() {
+    int a[5] = {5, 2, 4, 1, 3};
+    int temp;
+    for (int i = 0; i < 5; i++) {
+        for (int j = i + 1; j < 5; j++) {
+            if (a[i] > a[j]) {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+    for (int i = 0; i < 5; i++)
+        printf("%d ", a[i]);
+    return 0;
+}`,
+output:"1 2 3 4 5"
+},
+
+{
+title:"21. String Length",
+code:`#include <stdio.h>
+#include <string.h>
+int main() {
+    char name[] = "MOHAN";
+    printf("Length = %lu", (unsigned long)strlen(name));
+    return 0;
+}`,
+output:"Length = 5"
+},
+
+{
+title:"22. Reverse a String",
+code:`#include <stdio.h>
+#include <string.h>
+int main() {
+    char str[] = "HELLO";
+    int len = strlen(str);
+    for (int i = len - 1; i >= 0; i--) {
+        printf("%c", str[i]);
+    }
+    return 0;
+}`,
+output:"OLLEH"
+},
+
+{
+title:"23. Count Vowels",
+code:`#include <stdio.h>
+int main() {
+    char str[] = "education";
+    int count = 0;
+    for (int i = 0; str[i] != '\\0'; i++) {
+        char c = str[i];
+        if (c == 'a' || c == 'e' || c == 'i' ||
+            c == 'o' || c == 'u')
+            count++;
+    }
+    printf("Vowels = %d", count);
+    return 0;
+}`,
+output:"Vowels = 5"
+},
+
+{
+title:"24. Star Triangle",
+code:`#include <stdio.h>
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("* ");
+        }
+        printf("\\n");
+    }
+    return 0;
+}`,
+output:"* \n* * \n* * * \n* * * * \n* * * * * "
+},
+
+{
+title:"25. While Loop",
+code:`#include <stdio.h>
+int main() {
+    int i = 1;
+    while (i <= 5) {
+        printf("%d ", i);
+        i++;
+    }
+    return 0;
+}`,
+output:"1 2 3 4 5"
+}
+
+];
+
+const programSelect = document.getElementById("programSelect");
+
+programs.forEach((program, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = program.title;
+    programSelect.appendChild(option);
+});
+
+function showProgram() {
+    const selected = programs[Number(programSelect.value)];
+
+    document.getElementById("programTitle").textContent = selected.title;
+    document.getElementById("programCode").textContent = selected.code;
+    document.getElementById("programOutput").textContent = selected.output;
+    document.getElementById("copyMessage").textContent = "";
+}
+
+programSelect.addEventListener("change", showProgram);
+
+async function copyProgram() {
+    const code = document.getElementById("programCode").textContent;
+    const message = document.getElementById("copyMessage");
+
+    try {
+        await navigator.clipboard.writeText(code);
+        message.textContent = "Code copied successfully!";
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = code;
+        document.body.appendChild(area);
+        area.select();
+
+        try {
+            document.execCommand("copy");
+            message.textContent = "Code copied successfully!";
+        } catch (copyError) {
+            message.textContent = "Copy failed. Please select and copy the code manually.";
+        }
+
+        area.remove();
+    }
+}
+
+showProgram();
+
 const questions = [
  {
   q:"Question 1: Which function prints output in C?",
@@ -350,6 +833,7 @@ function showQuestion() {
   questions[current].options[i];
 
   button.disabled = false;
+  button.style.display = "block";
   button.style.background = "#263650";
  });
 
@@ -357,6 +841,7 @@ function showQuestion() {
  document.getElementById("quizScore").textContent =
  "Question " + (current + 1) + " of " + questions.length;
 
+ document.getElementById("nextButton").textContent = "Next Question";
  answered = false;
 }
 
@@ -397,6 +882,8 @@ function nextQuestion() {
   document.querySelectorAll(".quiz-option").forEach(
    button => button.style.display = "none"
   );
+
+  document.getElementById("nextButton").style.display = "none";
 
   document.getElementById("quizResult").textContent =
   "Your score: " + score + " out of " + questions.length;
