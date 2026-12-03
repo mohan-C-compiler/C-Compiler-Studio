@@ -802,14 +802,58 @@ programs.forEach((program, index) => {
     programSelect.appendChild(option);
 });
 
+
 function showProgram() {
-    const selected = programs[Number(programSelect.value)];
+    const selectedIndex = Number(programSelect.value);
+    const selected = programs[selectedIndex];
 
     document.getElementById("programTitle").textContent = selected.title;
     document.getElementById("programCode").textContent = selected.code;
     document.getElementById("programOutput").textContent = selected.output;
     document.getElementById("copyMessage").textContent = "";
+
+    let completeButton = document.getElementById("completeProgramButton");
+
+    if (!completeButton) {
+        completeButton = document.createElement("button");
+        completeButton.id = "completeProgramButton";
+        completeButton.style.marginTop = "12px";
+
+        document.getElementById("programOutput").after(completeButton);
+
+        completeButton.onclick = function() {
+            const index = Number(programSelect.value);
+
+            let completed = JSON.parse(
+                localStorage.getItem("completedPrograms") || "[]"
+            );
+
+            if (!completed.includes(index)) {
+                completed.push(index);
+                localStorage.setItem(
+                    "completedPrograms",
+                    JSON.stringify(completed)
+                );
+            }
+
+            updateProgress();
+            showProgram();
+        };
+    }
+
+    const completed = JSON.parse(
+        localStorage.getItem("completedPrograms") || "[]"
+    );
+
+    if (completed.includes(selectedIndex)) {
+        completeButton.textContent = "Completed ✓";
+        completeButton.classList.add("completed-button");
+    } else {
+        completeButton.textContent = "Mark Program as Completed";
+        completeButton.classList.remove("completed-button");
+    }
 }
+
 
 programSelect.addEventListener("change", showProgram);
 
