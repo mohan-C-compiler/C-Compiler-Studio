@@ -865,7 +865,53 @@ lessonSections.forEach((lesson, index) => {
 
     lesson.appendChild(button);
 });
-const questions = [
+function updateProgress() {
+    const lessons = JSON.parse(
+        localStorage.getItem("completedLessons") || "[]"
+    );
+
+    const programs = JSON.parse(
+        localStorage.getItem("completedPrograms") || "[]"
+    );
+
+    const quizScore = localStorage.getItem("quizScore");
+
+    document.getElementById("lessonCount").textContent =
+        lessons.length + " / 9";
+
+    document.getElementById("programCount").textContent =
+        programs.length + " / 25";
+
+    document.getElementById("lessonProgress").style.width =
+        (lessons.length / 9 * 100) + "%";
+
+    document.getElementById("programProgress").style.width =
+        (programs.length / 25 * 100) + "%";
+
+    document.getElementById("trackerQuizScore").textContent =
+        quizScore === null ? "Not attempted" : quizScore + " / 5";
+
+    const quizPercent = quizScore === null ? 0 : Number(quizScore) / 5 * 100;
+
+    const overall = Math.round(
+        ((lessons.length / 9 * 100) +
+        (programs.length / 25 * 100) +
+        quizPercent) / 3
+    );
+
+    document.getElementById("overallProgress").textContent =
+        "Overall Progress: " + overall + "%";
+}
+
+function resetProgress() {
+    localStorage.removeItem("completedLessons");
+    localStorage.removeItem("completedPrograms");
+    localStorage.removeItem("quizScore");
+    location.reload();
+}
+
+updateProgress();
+ const questions = [
  {
   q:"Question 1: Which function prints output in C?",
   options:["scanf()","printf()","main()"],
