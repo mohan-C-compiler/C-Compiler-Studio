@@ -988,6 +988,7 @@ function answer(choice) {
  buttons.forEach(button => button.disabled = true);
 }
 
+
 function nextQuestion() {
  if (!answered) {
   document.getElementById("quizResult").textContent =
@@ -1012,6 +1013,9 @@ function nextQuestion() {
 
   document.getElementById("quizScore").textContent =
   "Great effort! Keep practising C programming.";
+
+  localStorage.setItem("quizScore", score);
+  updateProgress();
 
   return;
  }
