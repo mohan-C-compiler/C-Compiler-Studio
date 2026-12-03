@@ -137,7 +137,34 @@ footer{
 <p>C is a general-purpose programming language developed by Dennis Ritchie. It is used to develop software, operating systems and many other applications.</p>
 <p>This tutorial helps beginners learn C programming step by step.</p>
 </section>
+<section id="progressTracker">
+<h2>📊 My Learning Progress</h2>
 
+<div class="progress-item">
+<strong>Lessons Completed</strong>
+<p class="progress-count" id="lessonCount">0 / 9</p>
+<div class="progress-bar">
+<div class="progress-fill" id="lessonProgress"></div>
+</div>
+</div>
+
+<div class="progress-item">
+<strong>Programs Completed</strong>
+<p class="progress-count" id="programCount">0 / 25</p>
+<div class="progress-bar">
+<div class="progress-fill" id="programProgress"></div>
+</div>
+</div>
+
+<div class="progress-item">
+<strong>Quiz Score</strong>
+<p class="progress-count" id="trackerQuizScore">Not attempted</p>
+</div>
+
+<p id="overallProgress">Overall Progress: 0%</p>
+
+<button onclick="resetProgress()">Reset Progress</button>
+</section>
 <div id="lessons">
 
 <section>
