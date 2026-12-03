@@ -5,69 +5,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Learn C Programming - C Compiler Studio</title>
-<meta name="description" content="Learn C programming from basics with simple explanations and example programs. Practice C online for free.">
+<title>Learn C Programming for Beginners | C Compiler Studio</title>
+<meta name="description" content="Learn C programming step by step with simple lessons, examples, outputs, practice questions and a quiz.">
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:#f1f5f9;
+ line-height:1.7;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1020;
-  color: #f1f5f9;
-  line-height: 1.7;
+header{
+ background:#111a30;
+ padding:25px 15px;
+ text-align:center;
 }
-header {
-  background: #111a30;
-  padding: 22px;
-  text-align: center;
+header h1{color:#38bdf8}
+nav a{
+ color:#38bdf8;
+ margin:8px;
+ text-decoration:none;
 }
-header h1 {
-  color: #38bdf8;
+main{
+ max-width:850px;
+ margin:auto;
+ padding:18px;
 }
-nav a {
-  color: #38bdf8;
-  margin: 8px;
-  text-decoration: none;
+section{
+ background:#151f35;
+ padding:20px;
+ margin:20px 0;
+ border-radius:12px;
 }
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
+h2{color:#38bdf8}
+h3{color:#7dd3fc}
+pre{
+ background:#080d19;
+ color:#a7f3d0;
+ padding:15px;
+ border-radius:8px;
+ overflow-x:auto;
+ white-space:pre-wrap;
 }
-section {
-  background: #151f35;
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 12px;
+.output{
+ background:#071a13;
+ color:#86efac;
+ padding:12px;
+ border-radius:8px;
 }
-h2 {
-  color: #38bdf8;
+button{
+ background:#0284c7;
+ color:white;
+ padding:12px 18px;
+ border:0;
+ border-radius:8px;
+ cursor:pointer;
+ margin:5px 0;
 }
-pre {
-  background: #080d19;
-  color: #a7f3d0;
-  padding: 15px;
-  border-radius: 8px;
-  overflow-x: auto;
+button:hover{background:#0369a1}
+.quiz-option{
+ display:block;
+ width:100%;
+ text-align:left;
+ background:#263650;
 }
-button {
-  background: #0284c7;
-  color: white;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+#quizResult{
+ font-weight:bold;
+ margin-top:12px;
 }
-a {
-  color: #38bdf8;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #94a3b8;
+footer{
+ text-align:center;
+ padding:25px;
+ color:#94a3b8;
 }
 </style>
 </head>
@@ -75,117 +86,158 @@ footer {
 <body>
 
 <header>
-  <h1>Learn C Programming</h1>
-  <p>Learn C from basics with simple examples</p>
-  <nav>
-    <a href="index.html">Online Compiler</a>
-    <a href="#lessons">Lessons</a>
-    <a href="#practice">Practice</a>
-  </nav>
+<h1>Learn C Programming</h1>
+<p>Learn C from basics with simple examples</p>
+<nav>
+<a href="index.html">Online Compiler</a>
+<a href="#lessons">Lessons</a>
+<a href="#practice">Practice</a>
+<a href="#quiz">Quiz</a>
+</nav>
 </header>
 
 <main>
 
 <section>
-  <h2>Welcome to C Programming</h2>
-  <p>
-    C is a popular programming language used to develop
-    software, operating systems and many other applications.
-    This tutorial helps beginners understand C programming
-    step by step.
-  </p>
+<h2>Welcome to C Programming</h2>
+<p>C is a general-purpose programming language developed by Dennis Ritchie. It is used to develop software, operating systems and many other applications.</p>
+<p>This tutorial helps beginners learn C programming step by step.</p>
 </section>
 
 <div id="lessons">
 
 <section>
-  <h2>1. Introduction to C</h2>
-  <p>
-    C is a general-purpose programming language.
-    It was developed by Dennis Ritchie.
-  </p>
-  <p>Example: Hello World program</p>
-  <pre>#include &lt;stdio.h&gt;
+<h2>1. Introduction to C</h2>
+<p>A C program contains instructions that tell the computer what to do.</p>
+<pre>#include &lt;stdio.h&gt;
 
 int main() {
     printf("Hello World");
     return 0;
 }</pre>
+<h3>Expected Output</h3>
+<div class="output">Hello World</div>
 </section>
 
 <section>
-  <h2>2. Variables and Data Types</h2>
-  <p>
-    Variables are used to store data in a program.
-  </p>
-  <ul>
-    <li>int - Integer numbers</li>
-    <li>float - Decimal numbers</li>
-    <li>char - Single characters</li>
-    <li>double - More precise decimal numbers</li>
-  </ul>
-  <pre>int age = 18;
-float marks = 85.5;
-char grade = 'A';</pre>
-</section>
+<h2>2. Variables and Data Types</h2>
+<p>Variables store information in a program.</p>
+<ul>
+<li>int - Integer numbers</li>
+<li>float - Decimal numbers</li>
+<li>char - Single characters</li>
+<li>double - More precise decimal numbers</li>
+</ul>
+<pre>#include &lt;stdio.h&gt;
 
-<section>
-  <h2>3. Operators in C</h2>
-  <p>Operators perform operations on values.</p>
-  <ul>
-    <li>+ Addition</li>
-    <li>- Subtraction</li>
-    <li>* Multiplication</li>
-    <li>/ Division</li>
-    <li>% Remainder</li>
-  </ul>
-  <pre>int a = 10, b = 5;
-int sum = a + b;
-printf("%d", sum);</pre>
-</section>
+int main() {
+    int age = 18;
+    float marks = 85.5;
+    char grade = 'A';
 
-<section>
-  <h2>4. If-Else Statements</h2>
-  <p>
-    If-else statements help a program make decisions.
-  </p>
-  <pre>int number = 10;
+    printf("%d\n", age);
+    printf("%.1f\n", marks);
+    printf("%c", grade);
 
-if (number > 0) {
-    printf("Positive");
-} else {
-    printf("Not positive");
+    return 0;
 }</pre>
+<h3>Expected Output</h3>
+<div class="output">18<br>85.5<br>A</div>
 </section>
 
 <section>
-  <h2>5. Loops in C</h2>
-  <p>
-    Loops repeat a block of code.
-    Common loops are for, while and do-while.
-  </p>
-  <pre>for (int i = 1; i <= 5; i++) {
-    printf("%d\n", i);
+<h2>3. Operators in C</h2>
+<p>Operators perform operations on values.</p>
+<ul>
+<li>+ Addition</li>
+<li>- Subtraction</li>
+<li>* Multiplication</li>
+<li>/ Division</li>
+<li>% Remainder</li>
+</ul>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10, b = 5;
+    printf("%d", a + b);
+    return 0;
 }</pre>
+<h3>Expected Output</h3>
+<div class="output">15</div>
 </section>
 
 <section>
-  <h2>6. Arrays in C</h2>
-  <p>
-    An array stores multiple values of the same data type.
-  </p>
-  <pre>int numbers[5] = {10, 20, 30, 40, 50};
+<h2>4. Taking Input Using scanf()</h2>
+<p>The scanf() function accepts input from the user.</p>
+<pre>#include &lt;stdio.h&gt;
 
-printf("%d", numbers[0]);</pre>
+int main() {
+    int number;
+
+    printf("Enter a number: ");
+    scanf("%d", &number);
+
+    printf("You entered: %d", number);
+    return 0;
+}</pre>
+<h3>Example Output</h3>
+<div class="output">Enter a number: 25<br>You entered: 25</div>
 </section>
 
 <section>
-  <h2>7. Functions in C</h2>
-  <p>
-    Functions are reusable blocks of code that perform
-    specific tasks.
-  </p>
-  <pre>#include &lt;stdio.h&gt;
+<h2>5. If-Else Statements</h2>
+<p>If-else statements help a program make decisions.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int number = 10;
+
+    if (number > 0) {
+        printf("Positive");
+    } else {
+        printf("Not positive");
+    }
+
+    return 0;
+}</pre>
+<h3>Expected Output</h3>
+<div class="output">Positive</div>
+</section>
+
+<section>
+<h2>6. Loops in C</h2>
+<p>Loops repeat a block of code. Common loops are for, while and do-while.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        printf("%d\n", i);
+    }
+    return 0;
+}</pre>
+<h3>Expected Output</h3>
+<div class="output">1<br>2<br>3<br>4<br>5</div>
+</section>
+
+<section>
+<h2>7. Arrays in C</h2>
+<p>An array stores multiple values of the same data type.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int numbers[5] = {10, 20, 30, 40, 50};
+
+    printf("%d", numbers[0]);
+    return 0;
+}</pre>
+<h3>Expected Output</h3>
+<div class="output">10</div>
+</section>
+
+<section>
+<h2>8. Functions in C</h2>
+<p>Functions are reusable blocks of code that perform specific tasks.</p>
+<pre>#include &lt;stdio.h&gt;
 
 int add(int a, int b) {
     return a + b;
@@ -195,28 +247,171 @@ int main() {
     printf("%d", add(10, 20));
     return 0;
 }</pre>
+<h3>Expected Output</h3>
+<div class="output">30</div>
+</section>
+
+<section>
+<h2>9. Pointers in C</h2>
+<p>A pointer is a variable that stores the memory address of another variable.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int number = 10;
+    int *ptr = &amp;number;
+
+    printf("%d", *ptr);
+    return 0;
+}</pre>
+<h3>Expected Output</h3>
+<div class="output">10</div>
 </section>
 
 </div>
 
 <section id="practice">
-  <h2>Practice C Programming</h2>
-  <p>
-    Ready to practice what you learned?
-    Open our free online C compiler and run your programs.
-  </p>
-  <a href="index.html">
-    <button>Start Coding Now</button>
-  </a>
+<h2>Practice Questions</h2>
+<p>Try these programs using the online compiler.</p>
+<ol>
+<li>Write a C program to add two numbers.</li>
+<li>Write a program to check whether a number is even or odd.</li>
+<li>Write a program to find the largest of three numbers.</li>
+<li>Write a program to calculate the factorial of a number.</li>
+<li>Write a program to print numbers from 1 to 10 using a loop.</li>
+</ol>
+<a href="index.html">
+<button>Open Free C Compiler</button>
+</a>
+</section>
+
+<section id="quiz">
+<h2>Test Your C Knowledge</h2>
+<p id="question">Question 1: Which function prints output in C?</p>
+
+<button class="quiz-option" onclick="answer(0)">A. scanf()</button>
+<button class="quiz-option" onclick="answer(1)">B. printf()</button>
+<button class="quiz-option" onclick="answer(2)">C. main()</button>
+
+<p id="quizResult"></p>
+<button onclick="nextQuestion()">Next Question</button>
+<p id="quizScore"></p>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 C Compiler Studio</p>
-  <p>Learn C. Practice C. Build Your Skills.</p>
+<p>© 2026 C Compiler Studio</p>
+<p>Learn C. Practice C. Build Your Skills.</p>
+<a href="index.html">Go to Online Compiler</a>
 </footer>
 
+<script>
+const questions = [
+ {
+  q:"Question 1: Which function prints output in C?",
+  options:["scanf()","printf()","main()"],
+  correct:1
+ },
+ {
+  q:"Question 2: Which data type stores integers?",
+  options:["int","char","float"],
+  correct:0
+ },
+ {
+  q:"Question 3: Which symbol is used for multiplication?",
+  options:["+","*","%"],
+  correct:1
+ },
+ {
+  q:"Question 4: Which loop repeats while a condition is true?",
+  options:["while","switch","return"],
+  correct:0
+ },
+ {
+  q:"Question 5: Which function is the usual starting point of a C program?",
+  options:["printf()","scanf()","main()"],
+  correct:2
+ }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+ document.getElementById("question").textContent =
+ questions[current].q;
+
+ const buttons = document.querySelectorAll(".quiz-option");
+
+ buttons.forEach((button, i) => {
+  button.textContent =
+  String.fromCharCode(65 + i) + ". " +
+  questions[current].options[i];
+
+  button.disabled = false;
+  button.style.background = "#263650";
+ });
+
+ document.getElementById("quizResult").textContent = "";
+ document.getElementById("quizScore").textContent =
+ "Question " + (current + 1) + " of " + questions.length;
+
+ answered = false;
+}
+
+function answer(choice) {
+ if (answered) return;
+
+ answered = true;
+
+ const correct = questions[current].correct;
+ const buttons = document.querySelectorAll(".quiz-option");
+
+ if (choice === correct) {
+  score++;
+  document.getElementById("quizResult").textContent =
+  "Correct! Well done.";
+ } else {
+  document.getElementById("quizResult").textContent =
+  "Not quite. Correct answer: " +
+  questions[current].options[correct];
+ }
+
+ buttons.forEach(button => button.disabled = true);
+}
+
+function nextQuestion() {
+ if (!answered) {
+  document.getElementById("quizResult").textContent =
+  "Choose an answer first.";
+  return;
+ }
+
+ current++;
+
+ if (current >= questions.length) {
+  document.getElementById("question").textContent =
+  "Quiz completed!";
+
+  document.querySelectorAll(".quiz-option").forEach(
+   button => button.style.display = "none"
+  );
+
+  document.getElementById("quizResult").textContent =
+  "Your score: " + score + " out of " + questions.length;
+
+  document.getElementById("quizScore").textContent =
+  "Great effort! Keep practising C programming.";
+
+  return;
+ }
+
+ showQuestion();
+}
+
+showQuestion();
+</script>
+
 </body>
-                                </html>
-  
+</html>
