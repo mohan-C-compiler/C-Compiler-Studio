@@ -395,7 +395,14 @@ int main() {
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const programs = [
+const SUPABASE_URL = "https://fgqjbfhfzkkxqwpwpwgd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+ const programs = [
 
 {
 title:"1. Hello World",
