@@ -914,6 +914,7 @@ lessonSections.forEach((lesson, index) => {
         button.textContent = "Completed ✓";
         button.classList.add("completed-button");
         updateProgress();
+   saveAccountProgress();
     };
 
     lesson.appendChild(button);
@@ -958,10 +959,9 @@ async function loadAccountProgress() {
             if (data.quiz_score === null) {
                 localStorage.removeItem("quizScore");
             } else {
-                localStorage.setItem("quizScore", data.quiz_score);
-            }
-
-            updateProgress();
+                localStorage.setItem("quizScore", score);
+updateProgress();
+saveAccountProgress();
         }
 
         status.textContent = "Account connected. Progress loaded successfully!";
