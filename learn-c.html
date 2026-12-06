@@ -968,7 +968,50 @@ async function loadAccountProgress() {
         status.textContent = "Could not load account progress. Please try again.";
         console.error(error);
     }
+async function saveAccountProgress() {
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) return;
+
+        const lessons = JSON.parse(
+            localStorage.getItem("completedLessons") || "[]"
+        );
+
+        const programs = JSON.parse(
+            localStorage.getItem("completedPrograms") || "[]"
+        );
+
+        const savedQuiz = localStorage.getItem("quizScore");
+
+        const { error } = await supabaseClient
+            .from("course_progress")
+            .upsert({
+                user_id: session.user.id,
+                completed_lessons: lessons,
+                completed_programs: programs,
+                quiz_score: savedQuiz === null ? null : Number(savedQuiz),
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id"
+            });
+
+        if (error) throw error;
+
+        document.getElementById("accountProgressStatus").textContent =
+            "Progress synced to your account!";
+    } catch (error) {
+        console.error("Progress save error:", error);
+        document.getElementById("accountProgressStatus").textContent =
+            "Progress sync failed. Please try again.";
+    }
  }
+}
  function updateProgress() {
     const lessons = JSON.parse(
         localStorage.getItem("completedLessons") || "[]"
