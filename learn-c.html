@@ -919,66 +919,7 @@ lessonSections.forEach((lesson, index) => {
 
     lesson.appendChild(button);
 });
-// Load progress from the signed-in student's account
-async function loadAccountProgress() {
-    const status = document.getElementById("accountProgressStatus");
 
-    try {
-        const { data: sessionData, error: sessionError } =
-            await supabaseClient.auth.getSession();
-
-        if (sessionError) throw sessionError;
-
-        const session = sessionData.session;
-
-        if (!session) {
-            status.textContent =
-                "Please sign in on the Online Compiler to sync your progress.";
-            return;
-        }
-
-        const { data, error } = await supabaseClient
-            .from("course_progress")
-            .select("completed_lessons, completed_programs, quiz_score")
-            .eq("user_id", session.user.id)
-            .maybeSingle();
-
-        if (error) throw error;
-
-        if (data) {
-            localStorage.setItem(
-                "completedLessons",
-                JSON.stringify(data.completed_lessons || [])
-            );
-
-            localStorage.setItem(
-                "completedPrograms",
-                JSON.stringify(data.completed_programs || [])
-            );
-
-            if (data.quiz_score === null) {
-                localStorage.removeItem("quizScore");
-            } else {
-                localStorage.setItem("quizScore", score);
-updateProgress();
-saveAccountProgress();
-        }
-
-        status.textContent = "Account connected. Progress loaded successfully!";
-    } catch (error) {
-        status.textContent = "Could not load account progress. Please try again.";
-        console.error(error);
-    }
-async function saveAccountProgress() {
-    try {
-        const { data: sessionData, error: sessionError } =
-            await supabaseClient.auth.getSession();
-
-        if (sessionError) throw sessionError;
-
-        const session = sessionData.session;
-
-        if (!session) 
 
 // Load progress from the signed-in student's account
 async function loadAccountProgress() {
