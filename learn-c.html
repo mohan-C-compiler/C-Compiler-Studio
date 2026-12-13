@@ -978,19 +978,7 @@ async function saveAccountProgress() {
 
         const session = sessionData.session;
 
-        if (!session) return;
-
-        const lessons = JSON.parse(
-            localStorage.getItem("completedLessons") || "[]"
-        );
-
-        const programs = JSON.parse(
-            localStorage.getItem("completedPrograms") || "[]"
-        );
-
-        const savedQuiz = localStorage.getItem("quizScore");
-
-        const { error } = await supabaseClient
+        if (!session) 
 
 // Load progress from the signed-in student's account
 async function loadAccountProgress() {
