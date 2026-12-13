@@ -991,6 +991,86 @@ async function saveAccountProgress() {
         const savedQuiz = localStorage.getItem("quizScore");
 
         const { error } = await supabaseClient
+
+// Load progress from the signed-in student's account
+async function loadAccountProgress() {
+    const status = document.getElementById("accountProgressStatus");
+
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) {
+            status.textContent =
+                "Please sign in on the Online Compiler to sync your progress.";
+            return;
+        }
+
+        const { data, error } = await supabaseClient
+            .from("course_progress")
+            .select("completed_lessons, completed_programs, quiz_score")
+            .eq("user_id", session.user.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (data) {
+            localStorage.setItem(
+                "completedLessons",
+                JSON.stringify(data.completed_lessons || [])
+            );
+
+            localStorage.setItem(
+                "completedPrograms",
+                JSON.stringify(data.completed_programs || [])
+            );
+
+            if (data.quiz_score === null) {
+                localStorage.removeItem("quizScore");
+            } else {
+                localStorage.setItem("quizScore", data.quiz_score);
+            }
+        }
+
+        updateProgress();
+
+        status.textContent =
+            "Account connected. Progress loaded successfully!";
+
+    } catch (error) {
+        status.textContent =
+            "Could not load account progress. Please try again.";
+        console.error(error);
+    }
+}
+
+// Save progress to the signed-in student's account
+async function saveAccountProgress() {
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) return;
+
+        const lessons = JSON.parse(
+            localStorage.getItem("completedLessons") || "[]"
+        );
+
+        const programs = JSON.parse(
+            localStorage.getItem("completedPrograms") || "[]"
+        );
+
+        const savedQuiz = localStorage.getItem("quizScore");
+
+        const { error } = await supabaseClient
             .from("course_progress")
             .upsert({
                 user_id: session.user.id,
@@ -1006,13 +1086,14 @@ async function saveAccountProgress() {
 
         document.getElementById("accountProgressStatus").textContent =
             "Progress synced to your account!";
+
     } catch (error) {
         console.error("Progress save error:", error);
         document.getElementById("accountProgressStatus").textContent =
             "Progress sync failed. Please try again.";
     }
- }
 }
+
  function updateProgress() {
     const lessons = JSON.parse(
         localStorage.getItem("completedLessons") || "[]"
